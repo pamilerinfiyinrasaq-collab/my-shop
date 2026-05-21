@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <style>
+        body{
+            background:#DCD0C0;
+            color:#222;
+        }
+
+        .navbar{
+            background:#F5F1ED;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:20px 80px;
+            box-shadow:0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .logo{
+            font-size:32px;
+            font-weight:bold;
+            color:#1A1A1A;
+        }
+
+        .logo span{
+            color: #C2B280;
+        }
+
+        .nav-links{
+            display:flex;
+            list-style:none;
+            gap:30px;
+        }
+
+        .nav-links a{
+            text-decoration:none;
+            color:#333;
+            font-weight:600;
+            transition:0.3s;
+        }
+
+        .nav-links a:hover{
+            color:#C8A97E;
+        }
+
+        .nav-icons{
+            display:flex;
+            gap:20px;
+            font-size:20px;
+        }
+
+        .Men{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:70px 80px;
+            background:#DCD0C0;
+        }
+
+        .Men-text h3{
+            color:#8C7851;
+            font-size:35px;
+            margin-bottom:10px;
+        }
+
+        .Men-text h1{
+            font-size:65px;
+            margin-bottom:20px;
+            color: #111111;
+        }
+
+        .Men-text p{
+            font-size:25px;
+            margin-bottom:30px;
+        }
+
+        .men-btn{
+            padding:15px 35px;
+            font-size:16px;
+            border:none;
+            background:#6F4E37;
+            color:white;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        .Men-btn:hover{
+            background:#DCD0C0;
+        }
+
+        .Men img{
+            border: 1px;
+            border-radius: 10px;
+        }
+
+        .ship{
+            background:white;
+            display:flex;
+            justify-content:space-around;
+            padding:50px 80px;
+        }
+
+        .ship-box{
+            text-align:center;
+        }
+
+        .ship-box i{
+            font-size:35px;
+            color:#111111;
+            margin-bottom:15px;
+        }
+
+        .ship-box h4{
+            margin-bottom:10px;
+            color:#3E2723;
+        }
+
+        .ship-box p{
+            color:#1A1A1A;
+        }
+
+        .women{
+            display:grid;
+            grid-template-columns:2fr 1fr;
+            gap:20px;
+            padding:50px 80px;
+            align-items:stretch;
+        }
+
+        /* LEFT BIG CARD */
+        .women-left{
+            position:relative;
+            overflow:hidden;
+            border-radius:15px;
+            height:620px;
+        }
+
+        .women-left img{
+            width:100%;
+            height:100%;
+            object-fit:cover;
+          
+        }
+
+        .women-text{
+            position:absolute;
+            top:50%;
+            right:40px;
+            transform:translateY(-50%);
+            color:#fff;
+            text-align:right;
+        }
+
+        .women-text h4{
+            color:#F5D7B2;
+            margin-bottom:10px;
+            font-size:20px;
+        }
+
+        .women-text h2{
+            font-size:50px;
+            margin-bottom:15px;
+        }
+
+        .women-text p{
+            margin-bottom:25px;
+            font-size:20px;
+        }
+
+        .women-text button{
+            padding:12px 28px;
+            border:none;
+            background:#6F4E37;
+            color:white;
+            cursor:pointer;
+            transition:0.3s;
+            border-radius:5px;
+        }
+
+        .women-text button:hover{
+            background:#A67B5B;
+        }
+
+        .women-right{
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:20px;
+        }
+
+        .card,
+        .big-card{
+            position:relative;
+            overflow:hidden;
+            border-radius:15px;
+        }
+
+        .card{
+            height:300px;
+        }
+
+        .big-card{
+            grid-column:span 2;
+            height:300px;
+        }
+
+        .card img,
+        .big-card img{
+            width:100%;
+            height:100%;
+            object-fit:cover;
+            display:block;
+        }
+
+        .overlay{
+            position:absolute;
+            bottom:20px;
+            left:20px;
+            
+        }
+
+        .overlay h3{
+            font-size:28px;
+            margin-bottom:5px;
+            color:white;
+        }
+
+        .overlay p{
+            font-size:16px;
+            color:black;
+        }
+        .product-grid{
+            display:grid;
+            grid-template-columns:repeat(4,1fr);
+            gap:25px;   
+        }
+
+        .product-card{
+            background:white;
+            padding:20px;
+            border-radius:10px;
+            text-align:center;
+            transition:0.3s;
+        }
+
+        .product-card:hover{
+            transform:translateY(-10px);
+            box-shadow:0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .product-card img{
+            width:100%;
+            height: 250px;
+            object-fit:cover;
+        }
+
+        .product-card h4{
+            margin:15px 0 10px;
+            color:#3E2723;
+        }
+
+        .price{
+            color:#8B5E3C;
+            font-size:18px;
+            font-weight:bold;
+        }
+        .banner{
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:25px;
+            padding:60px 80px;
+        }
+
+        .banner-card{
+            position:relative;
+            overflow:hidden;
+            border-radius:20px;
+            height:400px;
+        }
+
+        .banner-card img{
+            width:100%;
+            height:100%;
+            object-fit:cover;
+            display:block;
+            transition:0.5s;
+        }
+
+        .banner-card:hover img{
+            transform:scale(1.05);
+        }
+
+        .banner-overlay{
+            position:absolute;
+            top:50%;
+            left:40px;
+            transform:translateY(-50%);
+            color:white;
+        }
+
+        .banner-overlay p{
+            font-size:18px;
+            margin-bottom:10px;
+            letter-spacing:1px;
+        }
+
+        .banner-overlay h2{
+            font-size:48px;
+            margin-bottom:15px;
+            line-height:1.1;
+        }
+        footer{
+            background:#6F4E37;
+            color:white;
+            padding:60px 80px;
+            margin-top:50px;
+        }
+
+        .footer-grid{
+            display:grid;
+            grid-template-columns:repeat(4,1fr);
+            gap:30px;
+        }
+
+        .footer-grid h3{
+            margin-bottom:20px;
+        }
+
+        .footer-grid p{
+            margin-bottom:10px;
+            color:white;
+        }
+    </style>
+    <nav class="navbar">
+        <div class="logo">
+            THE<span>MART</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#">Home</a></li>
+            <li><a href="Shop.html">Shop</a></li>
+            <li><a href="#">Pages</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="Contact.html">Contact</a></li>
+            <li><a href="#">Element</a></li>
+            <li><a href="#">Buy</a></li>
+        </ul>
+        <div class="nav-icons">
+            <i class="fa-regular fa-heart"></i>
+            <i class="fa-solid fa-cart-shopping"></i>
+        </div>
+    </nav>
+
+    <section class="Men">
+        <div class="Men-text">
+            <h3>Season Sale</h3>
+            <h1>MEN'S FASHION</h1>
+            <p>Min. 35-70% Off</p>
+            <button class="men-btn">Shop Now</button>
+        </div>
+        <div><img src="man2.jpg" alt=""></div>
+    </section>
+
+    <section class="ship">
+        <div class="ship-box">
+            <i class="fa-solid fa-truck"></i>
+            <h4>Free Shipping</h4>
+            <p>On all orders over $99</p>
+        </div>
+        <div class="ship-box">
+            <i class="fa-solid fa-credit-card"></i>
+            <h4>Secure Payment</h4>
+            <p>100% secure payment</p>
+        </div>
+        <div class="ship-box">
+            <i class="fa-solid fa-rotate-left"></i>
+            <h4>Money Back</h4>
+            <p>30 days guarantee</p>
+        </div>
+        <div class="ship-box">
+            <i class="fa-solid fa-headset"></i>
+            <h4>Online Support</h4>
+            <p>24/7 support</p>
+        </div>
+    </section>
+
+    <section class="women">
+        <div class="women-left">
+            <img src="women.jpg" alt="">
+            <div class="women-text">
+                <h4>New Arrivals</h4>
+                <h2>Women's Style</h2>
+                <p>Up To 70% Off</p>
+                <button>Shop Now</button>
+            </div>
+        </div>
+        <div class="women-right">
+            <div class="card">
+                <img src="bagg.jpg" alt="">
+                <div class="overlay">
+                    <h3>Handbag</h3>
+                    <p>25% Off</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="bag2.jpg" alt="">
+                <div class="overlay">
+                    <h3>Handbag</h3>
+                    <p>45% Off</p>
+                </div>
+            </div>
+            <div class="big-card">
+                <img src="shoe.jpg" alt="">
+                <div class="overlay">
+                    <h3>Shoes</h3>
+                    <p>Min. 40-80% Off</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="products">
+        <div class="section-title" style=" text-align:center; margin-bottom:40px;
+        font-size:40px; color:#3E2723;">
+            <h2>Featured Products</h2>
+        </div>
+        <div class="product-grid">
+            <div class="product-card">
+                <img src="girl.jpg" alt="">
+                <h4>Sexy Two Piece</h4>
+                <p class="price">$149</p>
+            </div>
+
+            <div class="product-card">
+                <img src="shoes2.jpg" alt="">
+                <h4>Sport Shoes</h4>
+                <p class="price">$120</p>
+            </div>
+
+            <div class="product-card">
+                <img src="heels.jpg" alt="">
+                <h4>High Quality Heels</h4>
+                <p class="price">$115</p>
+            </div>
+
+            <div class="product-card">
+                <img src="b.bag.jpg" alt="">
+                <h4>Luxury Bag</h4>
+                <p class="price">$250</p>
+            </div>
+
+             <div class="product-card">
+                <img src="wom.jpg" alt="">
+                <h4>Women's Two piece</h4>
+                <p class="price">$98.99</p>
+            </div>
+             <div class="product-card">
+                <img src="watch.jpg" alt="">
+                <h4>Luxury Watch</h4>
+                <p class="price">$300</p>
+            </div>
+             <div class="product-card">
+                <img src="boy.jpg" alt="">
+                <h4>Men's Two piece</h4>
+                <p class="price">$100</p>
+            </div>
+             <div class="product-card">
+                <img src="watch2.jpg" alt="">
+                <h4>Gold Watch</h4>
+                <p class="price">$500</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="banner">
+    <div class="banner-card">
+        <img src="man.jpg" alt="">
+        <div class="banner-overlay">
+            <p>Weekend Sale</p>
+            <h2>Men's Fashion</h2>
+            <p>Flat 70% Off</p>
+        </div>
+    </div>
+    <div class="banner-card">
+        <img src="wombg.jpg" alt="">
+        <div class="banner-overlay">
+            <p>Fashion Style</p>
+            <h2>Women's Wear</h2>
+            <p>35-70% Off</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+
+    <div class="footer-grid">
+        <div>
+            <h3>TheMart</h3>
+            <p>Modern fashion ecommerce website.</p>
+        </div>
+        <div>
+            <h3>Quick Links</h3>
+            <p>Home</p>
+            <p>Shop</p>
+            <p>Blog</p>
+        </div>
+        <div>
+            <h3>Customer Service</h3>
+            <p>Help Center</p>
+            <p>Returns</p>
+            <p>Shipping</p>
+        </div>
+        <div>
+            <h3>Contact</h3>
+            <p>Lagos, Nigeria</p>
+            <p>support@themart.com</p>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>
